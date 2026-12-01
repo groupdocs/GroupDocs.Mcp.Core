@@ -98,7 +98,7 @@ The tag push fires the same workflow with `github.ref_name = 26.4.0`. Validation
 3. Build with `BUILD_TYPE=PROD` (stable version, no `-prod-xxx` suffix).
 4. Pack 4 × `.nupkg` + 4 × `.snupkg`.
 5. Sign `.nupkg` with SSL.com eSigner. Signing failures are detected via exit code **and** a file-count check.
-6. Push to NuGet.org using `NUGET_API_KEY_PROD` (`--skip-duplicate` for idempotent re-runs).
+6. Push to NuGet.org via **Trusted Publishing**: `NuGet/login` exchanges the job's GitHub OIDC token for a 1-hour API key right before the push (`--skip-duplicate` for idempotent re-runs).
 7. **Only now** — create the GitHub Release (+ tag if it doesn't yet exist) with the changelog body + nupkg assets attached.
 
 ### 6. Post-release verification
@@ -132,11 +132,13 @@ If something upstream failed and you need to re-run:
 
 | Secret | Purpose |
 |---|---|
-| `NUGET_API_KEY_PROD` | NuGet.org API key scoped to the 4 Core package IDs |
+| `NUGET_USER` | nuget.org username (profile name, not e-mail) of the account that created the Trusted Publishing policy for the 4 Core package IDs |
 | `ES_USERNAME` | SSL.com eSigner username |
 | `ES_PASSWORD` | SSL.com eSigner password |
 | `ES_TOTP_SECRET` | SSL.com eSigner TOTP 2FA secret |
 | `CODE_SIGN_CLIENT_ID` | SSL.com eSigner OAuth CLIENT_ID |
+
+> **NuGet.org Trusted Publishing** — the push uses a temporary API key obtained from the job's GitHub OIDC token, so there is no `NUGET_API_KEY_PROD` secret any more. A policy must exist on nuget.org (user menu → *Trusted Publishing* → *Add*): Package owner `groupdocs`, Repository owner `groupdocs`, Repository `GroupDocs.Mcp.Core`, Workflow file `publish_prod.yml`, environment empty, scope *Push only new package versions*, glob pattern `GroupDocs.Mcp.*` (Core and the three storage packages). `NUGET_USER` is the nuget.org username of the account that created that policy; it must stay a member of the `groupdocs` organization, otherwise nuget.org deactivates the policy.
 
 **Variables** (`Settings → Secrets and variables → Actions → Variables`):
 
