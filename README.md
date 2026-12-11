@@ -2,6 +2,8 @@
 
 Core infrastructure and storage providers for [GroupDocs MCP](https://github.com/groupdocs) servers.
 
+Every server built on it, with its version, install command and links: [GroupDocs MCP servers](https://docs.groupdocs.com/total/mcp/servers/).
+
 ## Packages
 
 | Package | Description | NuGet |
