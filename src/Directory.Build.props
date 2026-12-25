@@ -1,6 +1,14 @@
 <Project>
   <Import Project="$(MSBuildThisFileDirectory)..\build\dependencies.props" />
 
+  <!-- Vulnerable dependencies fail the build: NU1902/NU1903/NU1904 = moderate, high, critical advisories,
+       direct and transitive. Consumers get the same NuGetAudit warnings on restore. -->
+  <PropertyGroup>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <WarningsAsErrors>$(WarningsAsErrors);NU1902;NU1903;NU1904</WarningsAsErrors>
+  </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="$(MicrosoftSourceLinkGithub)">
       <PrivateAssets>all</PrivateAssets>

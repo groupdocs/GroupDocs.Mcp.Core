@@ -25,20 +25,22 @@
   </PropertyGroup>
 
   <PropertyGroup Label="GroupDocs MCP Core Package Versions">
-    <GroupDocsMcpCore>26.9.0</GroupDocsMcpCore>
-    <GroupDocsMcpLocalStorage>26.9.0</GroupDocsMcpLocalStorage>
-    <GroupDocsMcpAwsS3Storage>26.9.0</GroupDocsMcpAwsS3Storage>
-    <GroupDocsMcpAzureBlobStorage>26.9.0</GroupDocsMcpAzureBlobStorage>
+    <GroupDocsMcpCore>26.12.0</GroupDocsMcpCore>
+    <GroupDocsMcpLocalStorage>26.12.0</GroupDocsMcpLocalStorage>
+    <GroupDocsMcpAwsS3Storage>26.12.0</GroupDocsMcpAwsS3Storage>
+    <GroupDocsMcpAzureBlobStorage>26.12.0</GroupDocsMcpAzureBlobStorage>
   </PropertyGroup>
 
   <PropertyGroup Label="External Dependency Versions">
     <MicrosoftExtensionsDependencyInjectionAbstractions>10.0.5</MicrosoftExtensionsDependencyInjectionAbstractions>
     <MicrosoftExtensionsLoggingAbstractions>10.0.5</MicrosoftExtensionsLoggingAbstractions>
     <ModelContextProtocolCore>1.1.0</ModelContextProtocolCore>
+    <!-- net8.0 only: floor for the copy ModelContextProtocol.Core 1.1.0 pulls (10.0.3, GHSA-jhxf-6qff-p2jg, GHSA-mr7c-36pq-2g89) -->
+    <SystemTextJson>10.0.16</SystemTextJson>
     <MicrosoftExtensionsOptions>10.0.5</MicrosoftExtensionsOptions>
     <AzureStorageBlobs>12.27.0</AzureStorageBlobs>
     <AwsSdkS3>4.0.19</AwsSdkS3>
-    <MicrosoftSourceLinkGithub>8.0.0</MicrosoftSourceLinkGithub>
+    <MicrosoftSourceLinkGithub>10.0.403</MicrosoftSourceLinkGithub>
   </PropertyGroup>
 
   <PropertyGroup Label="NuGet Common Settings">
